@@ -527,7 +527,9 @@ const data = [
 ["System Calls in Detail",["What are system calls?","System call interface and API","Process-control system calls","File-management system calls","Device-management system calls","Information-maintenance and communication calls"]],
 ["Advanced Memory Management",["Swapping","First Fit, Best Fit and Worst Fit","Buddy system basics","Memory allocation and fragmentation problems","Copy-on-write","Memory-mapped files"]],
 ["Advanced Process and OS Concepts",["Multiprocessing and multicore systems","CPU affinity and load balancing","Kernel threads and thread libraries","System boot sequence and initialization","Virtualization and hypervisors basics"]],
-["Linux and Practical OS Basics",["Common Linux commands","File permissions and ownership","Process commands: ps, top and kill","Environment variables and shell basics"]]
+["Linux and Practical OS Basics",["Common Linux commands","File permissions and ownership","Process commands: ps, top and kill","Environment variables and shell basics"]],
+["Multilevel Feedback Queue Scheduling",["Multilevel Queue vs Multilevel Feedback Queue","MLFQ Scheduling Fundamentals","Priority Adjustment","Queue Movement and Scheduling Rules","Time Quantum in Different Queues","MLFQ Scheduling Numerical Problems","GATE and Placement-Level Scheduling Questions"]],
+["Memory Allocation Strategies and Numericals",["First Fit","Best Fit","Worst Fit","Next Fit","Fixed and Variable Partitioning","Internal and External Fragmentation","Compaction","Memory Allocation Numerical Problems","Comparison of Allocation Strategies"]]
 ]],
 ["SQL",[
 ["Database and Table Basics",["Database and table concepts","CREATE DATABASE and USE","CREATE TABLE","ALTER TABLE","DROP and TRUNCATE","Data types"]],
@@ -550,7 +552,8 @@ const data = [
 ["Stored Programs and Cursors",["Stored procedures with parameters","User-defined functions","Triggers: BEFORE and AFTER","Row-level vs statement-level triggers","Cursors and basic cursor workflow","Exception handling basics"]],
 ["Indexes and Query Optimization",["B-tree index basics","Composite and covering indexes","When indexes help or hurt","EXPLAIN and EXPLAIN ANALYZE","Reading query execution plans","Avoiding unnecessary full-table scans"]],
 ["Interview SQL Practice",["Second and Nth highest salary","Top salary by department","Employees earning above department average","Consecutive records and date ranges","Self-join interview problems","Window-function interview problems","Joins and aggregation mixed problems"]],
-["SQL Transactions and Database Objects",["Transaction isolation levels in SQL","Savepoints and rollback to savepoint","Views vs materialized views","Temporary tables","Constraints and cascading actions"]]
+["SQL Transactions and Database Objects",["Transaction isolation levels in SQL","Savepoints and rollback to savepoint","Views vs materialized views","Temporary tables","Constraints and cascading actions"]],
+["Timed Mixed SQL Challenges",["Basic SELECT and Filtering Challenges (Suggested: 10–15 min)","Aggregate Function Challenges (Suggested: 10–15 min)","GROUP BY and HAVING Problems (Suggested: 15–25 min)","INNER, LEFT, RIGHT and FULL JOIN Problems (Suggested: 15–25 min)","Nested Subquery Challenges (Suggested: 25–40 min)","EXISTS vs IN Problems (Suggested: 15–25 min)","UNION vs UNION ALL Problems (Suggested: 15–25 min)","CTE-Based Problems (Suggested: 15–25 min)","Window Function Challenges (Suggested: 25–40 min)","CASE WHEN Problems (Suggested: 10–15 min)","String and Date Function Challenges (Suggested: 15–25 min)","Multi-Join and Complex Query Problems (Suggested: 25–40 min)","Mixed Interview-Level SQL Questions (Suggested: 25–40 min)","Timed SQL Assessment Practice (Suggested: 25–40 min)"]]
 ]],
 ["Computer Networks",[
 ["Network Fundamentals",["What is a computer network?","LAN, MAN, WAN and PAN","Network topologies","Circuit, packet and message switching","Bandwidth, latency, throughput and jitter","Unicast, broadcast and multicast"]],
@@ -566,7 +569,10 @@ const data = [
 ["Congestion Control",["Flow control vs congestion control","Congestion causes and symptoms","TCP slow start","Congestion avoidance and AIMD","Fast retransmit and fast recovery","Traffic shaping: leaky bucket and token bucket"]],
 ["Address Resolution and NAT",["ARP request and reply","Gratuitous ARP and proxy ARP basics","NAT and PAT","Static vs dynamic NAT","Private IP to public IP translation"]],
 ["Network Performance and Troubleshooting",["Bandwidth-delay product","RTT and throughput calculations","Packet loss and retransmission","Ping, traceroute and ipconfig/ifconfig","Common network troubleshooting steps"]],
-["Additional Protocols and Security",["ICMP in detail","TLS handshake overview","Certificates and public-key basics","Common ports and protocols","DNS record types","HTTP methods and status-code families"]]
+["Additional Protocols and Security",["ICMP in detail","TLS handshake overview","Certificates and public-key basics","Common ports and protocols","DNS record types","HTTP methods and status-code families"]],
+["Wireless Networks",["Wireless Network Fundamentals","Wi-Fi Architecture","IEEE 802.11 Standards","Access Points and Wireless Clients","Infrastructure and Ad Hoc Modes","Wireless Security Basics","Bluetooth Fundamentals","Wi-Fi Security and Authentication"]],
+["Virtual LANs (VLANs)",["VLAN Fundamentals","Purpose and Benefits of VLANs","Access Ports and Trunk Ports","VLAN Configuration Concepts","IEEE 802.1Q Tagging","Inter-VLAN Routing","VLAN Segmentation","VLAN Troubleshooting Basics"]],
+["IP Subnetting Practice",["IPv4 Address Structure","Network ID and Host ID","Subnet Masks","CIDR Notation","Finding Network and Broadcast Addresses","Number of Hosts and Subnets","VLSM","Subnetting Numerical Problems","Mixed Placement-Level Subnetting Questions"]]
 ]],
 ["DBMS",[
 ["DBMS Fundamentals and Architecture",["File system vs DBMS","Advantages and limitations of DBMS","Three-schema architecture","Data independence","DBMS users and components","Database languages: DDL, DML, DCL and TCL"]],
@@ -589,7 +595,9 @@ const data = [
 ["Indexing and Transaction Numericals",["B+ tree insertion and search problems","B+ tree order and height calculations","Indexing I/O cost calculations","Hashing bucket and collision problems","Disk access and block calculations","Transaction schedule and lock-table problems"]],
 ["Advanced Concurrency and Recovery",["Strict and rigorous two-phase locking","Lock conversion and multiple-granularity locking","Deadlock handling with wait-die and wound-wait","Shadow paging basics","ARIES recovery overview"]],
 ["Advanced Database Design",["Higher-level ER design and specialization","Generalization and aggregation","Surrogate keys and natural keys","Schema refinement and decomposition practice"]],
-["Database Administration and Modern Topics",["Database backup types and restore basics","Replication strategies","Distributed transactions basics","Two-phase commit (2PC)","Eventual consistency and consistency models"]]
+["Database Administration and Modern Topics",["Database backup types and restore basics","Replication strategies","Distributed transactions basics","Two-phase commit (2PC)","Eventual consistency and consistency models"]],
+["View Serializability – Advanced Practice",["View Equivalence","Initial Reads","Read-from Relationships","Final Write Conditions","View Serializability vs Conflict Serializability","Blind Writes","View Serializability Examples","Identifying View-Serializable Schedules","Placement-Level Numerical Problems"]],
+["Query Cost Calculations",["Query Processing Cost Fundamentals","Disk I/O Cost","Block Transfers and Seeks","Sequential and Random Access","Cost of Linear Search","Cost of Binary Search","Cost of Different Join Algorithms","Nested Loop Join Cost","Block Nested Loop Join Cost","Sort-Merge Join Cost","Hash Join Cost","Query Cost Numerical Problems","Comparing Query Execution Plans"]]
 ]]
 ];
 
@@ -621,9 +629,94 @@ function esc(x){
   return x.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
+const EXPLICIT_LEVELS = {
+  // Operating Systems
+  "Multilevel Queue vs Multilevel Feedback Queue": "Beginner",
+  "MLFQ Scheduling Fundamentals": "Beginner",
+  "Priority Adjustment": "Medium",
+  "Queue Movement and Scheduling Rules": "Medium",
+  "Time Quantum in Different Queues": "Medium",
+  "MLFQ Scheduling Numerical Problems": "Advanced",
+  "GATE and Placement-Level Scheduling Questions": "Advanced",
+  "First Fit": "Beginner",
+  "Best Fit": "Beginner",
+  "Worst Fit": "Beginner",
+  "Next Fit": "Beginner",
+  "Fixed and Variable Partitioning": "Medium",
+  "Internal and External Fragmentation": "Medium",
+  "Compaction": "Medium",
+  "Memory Allocation Numerical Problems": "Advanced",
+  "Comparison of Allocation Strategies": "Advanced",
+  // Computer Networks
+  "Wireless Network Fundamentals": "Beginner",
+  "Wi-Fi Architecture": "Beginner",
+  "Access Points and Wireless Clients": "Beginner",
+  "Bluetooth Fundamentals": "Beginner",
+  "IEEE 802.11 Standards": "Medium",
+  "Infrastructure and Ad Hoc Modes": "Medium",
+  "Wireless Security Basics": "Medium",
+  "Wi-Fi Security and Authentication": "Advanced",
+  "VLAN Fundamentals": "Beginner",
+  "Purpose and Benefits of VLANs": "Beginner",
+  "Access Ports and Trunk Ports": "Medium",
+  "VLAN Configuration Concepts": "Medium",
+  "IEEE 802.1Q Tagging": "Medium",
+  "VLAN Segmentation": "Medium",
+  "Inter-VLAN Routing": "Advanced",
+  "VLAN Troubleshooting Basics": "Advanced",
+  "IPv4 Address Structure": "Beginner",
+  "Network ID and Host ID": "Beginner",
+  "Subnet Masks": "Beginner",
+  "CIDR Notation": "Beginner",
+  "Finding Network and Broadcast Addresses": "Medium",
+  "Number of Hosts and Subnets": "Medium",
+  "VLSM": "Advanced",
+  "Subnetting Numerical Problems": "Advanced",
+  "Mixed Placement-Level Subnetting Questions": "Advanced",
+  // DBMS
+  "View Equivalence": "Beginner",
+  "Initial Reads": "Beginner",
+  "Read-from Relationships": "Beginner",
+  "Final Write Conditions": "Beginner",
+  "View Serializability Examples": "Medium",
+  "Identifying View-Serializable Schedules": "Medium",
+  "View Serializability vs Conflict Serializability": "Advanced",
+  "Blind Writes": "Advanced",
+  "Placement-Level Numerical Problems": "Advanced",
+  "Query Processing Cost Fundamentals": "Beginner",
+  "Disk I/O Cost": "Beginner",
+  "Block Transfers and Seeks": "Beginner",
+  "Sequential and Random Access": "Beginner",
+  "Cost of Linear Search": "Medium",
+  "Cost of Binary Search": "Medium",
+  "Cost of Different Join Algorithms": "Medium",
+  "Nested Loop Join Cost": "Medium",
+  "Block Nested Loop Join Cost": "Medium",
+  "Sort-Merge Join Cost": "Advanced",
+  "Hash Join Cost": "Advanced",
+  "Query Cost Numerical Problems": "Advanced",
+  "Comparing Query Execution Plans": "Advanced",
+  // SQL
+  "Basic SELECT and Filtering Challenges (Suggested: 10–15 min)": "Beginner",
+  "Aggregate Function Challenges (Suggested: 10–15 min)": "Beginner",
+  "CASE WHEN Problems (Suggested: 10–15 min)": "Beginner",
+  "GROUP BY and HAVING Problems (Suggested: 15–25 min)": "Medium",
+  "INNER, LEFT, RIGHT and FULL JOIN Problems (Suggested: 15–25 min)": "Medium",
+  "EXISTS vs IN Problems (Suggested: 15–25 min)": "Medium",
+  "UNION vs UNION ALL Problems (Suggested: 15–25 min)": "Medium",
+  "CTE-Based Problems (Suggested: 15–25 min)": "Medium",
+  "String and Date Function Challenges (Suggested: 15–25 min)": "Medium",
+  "Nested Subquery Challenges (Suggested: 25–40 min)": "Advanced",
+  "Window Function Challenges (Suggested: 25–40 min)": "Advanced",
+  "Multi-Join and Complex Query Problems (Suggested: 25–40 min)": "Advanced",
+  "Mixed Interview-Level SQL Questions (Suggested: 25–40 min)": "Advanced",
+  "Timed SQL Assessment Practice (Suggested: 25–40 min)": "Advanced"
+};
+
 function difficulty(subject, x){
   const csSubjects = new Set(["Operating Systems", "SQL", "Computer Networks", "DBMS"]);
   if(!csSubjects.has(subject)) return "";
+  if(Object.prototype.hasOwnProperty.call(EXPLICIT_LEVELS, x)) return EXPLICIT_LEVELS[x];
   const s = x.toLowerCase();
   const adv = ['serializability','5nf','join depend','mvcc','aries','2pc','congestion','selective repeat','go-back-n','sliding window','copy-on-write','buddy system','virtualization','recursive','correlated','gaps-and-islands','execution plan','explain analyze','window','top-n','multiple-granularity','wound-wait','wait-die','b+ tree','numerical','calculations','decomposition','transaction schedule','higher-level','eventual consistency'];
   const med = ['paging','segmentation','deadlock','semaphore','synchronization','scheduling','subquer','normalization','functional depend','index','hash','routing','subnet','tcp','udp','arp','nat','tls','trigger','procedure','cursor','cte','join','aggregate','date arithmetic','memory allocation','fragmentation','recovery','replication','virtual memory','system call','socket','message queue','raid','multicore','thread','lock','isolation','backup','query optimization','linux commands'];
