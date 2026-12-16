@@ -148,7 +148,7 @@ export const SUBJECT_DATA = [
       ["Indexes and Query Optimization", ["B-tree index basics", "Composite and covering indexes", "When indexes help or hurt", "EXPLAIN and EXPLAIN ANALYZE", "Reading query execution plans", "Avoiding unnecessary full-table scans"]],
       ["Interview SQL Practice", ["Second and Nth highest salary", "Top salary by department", "Employees earning above department average", "Consecutive records and date ranges", "Self-join interview problems", "Window-function interview problems", "Joins and aggregation mixed problems"]],
       ["SQL Transactions and Database Objects", ["Transaction isolation levels in SQL", "Savepoints and rollback to savepoint", "Views vs materialized views", "Temporary tables", "Constraints and cascading actions"]],
-      ["Timed Mixed SQL Challenges", ["Basic SELECT and Filtering Challenges (Suggested: 10–15 min)", "Aggregate Function Challenges (Suggested: 10–15 min)", "GROUP BY and HAVING Problems (Suggested: 15–25 min)", "INNER, LEFT, RIGHT and FULL JOIN Problems (Suggested: 15–25 min)", "Nested Subquery Challenges (Suggested: 25–40 min)", "EXISTS vs IN Problems (Suggested: 15–25 min)", "UNION vs UNION ALL Problems (Suggested: 15–25 min)", "CTE-Based Problems (Suggested: 15–25 min)", "Window Function Challenges (Suggested: 25–40 min)", "CASE WHEN Problems (Suggested: 10–15 min)", "String and Date Function Challenges (Suggested: 15–25 min)", "Multi-Join and Complex Query Problems (Suggested: 25–40 min)", "Mixed Interview-Level SQL Questions (Suggested: 25–40 min)", "Timed SQL Assessment Practice (Suggested: 25–40 min)"]],
+      ["Timed Mixed SQL Challenges", ["Basic SELECT and Filtering Challenges (Suggested: 10–15 min)", "Aggregate Function Challenges (Suggested: 10–15 min)", "GROUP BY and HAVING Problems (Suggested: 15–25 min)", "INNER, LEFT, RIGHT and FULL JOIN Problems (Suggested: 15–25 min)", "Nested Subquery Challenges (Suggested: 25–40 min)", "EXISTS vs IN Problems (Suggested: 15–25 min)", "UNION vs UNION ALL Problems (Suggested: 15–25 min)", "CTE-Based Problems (Suggested: 15–25 min)", "Window Function Challenges (Suggested: 25–40 min)", "CASE WHEN Problems (Suggested: 10–15 min)", "String and Date Function Challenges (Suggested: 15–25 min)", "Multi-Join and Complex Query Problems (Suggested: 25–40 min)", "Mixed Interview-Level SQL Questions (Suggested: 25–40 min)", "Timed SQL Assessment Practice (Suggested: 25–40 min)", "CTE and window function combinations (Suggested: 25–40 min)", "NULL handling challenges (Suggested: 15–25 min)", "Query optimization and result verification (Suggested: 25–40 min)"]],
     ],
   ],
   [
@@ -168,7 +168,7 @@ export const SUBJECT_DATA = [
       ["Address Resolution and NAT", ["ARP request and reply", "Gratuitous ARP and proxy ARP basics", "NAT and PAT", "Static vs dynamic NAT", "Private IP to public IP translation"]],
       ["Network Performance and Troubleshooting", ["Bandwidth-delay product", "RTT and throughput calculations", "Packet loss and retransmission", "Ping, traceroute and ipconfig/ifconfig", "Common network troubleshooting steps"]],
       ["Additional Protocols and Security", ["ICMP in detail", "TLS handshake overview", "Certificates and public-key basics", "Common ports and protocols", "DNS record types", "HTTP methods and status-code families"]],
-      ["Wireless Networks", ["Wireless Network Fundamentals", "Wi-Fi Architecture", "IEEE 802.11 Standards", "Access Points and Wireless Clients", "Infrastructure and Ad Hoc Modes", "Wireless Security Basics", "Bluetooth Fundamentals", "Wi-Fi Security and Authentication"]],
+      ["Wireless Networks", ["Wireless Network Fundamentals", "Wi-Fi Architecture", "IEEE 802.11 Standards", "Access Points and Wireless Clients", "Infrastructure and Ad Hoc Modes", "Wireless Security Basics", "Bluetooth Fundamentals", "Wi-Fi Security and Authentication", "CSMA/CA"]],
       ["Virtual LANs (VLANs)", ["VLAN Fundamentals", "Purpose and Benefits of VLANs", "Access Ports and Trunk Ports", "VLAN Configuration Concepts", "IEEE 802.1Q Tagging", "Inter-VLAN Routing", "VLAN Segmentation", "VLAN Troubleshooting Basics"]],
       ["IP Subnetting Practice", ["IPv4 Address Structure", "Network ID and Host ID", "Subnet Masks", "CIDR Notation", "Finding Network and Broadcast Addresses", "Number of Hosts and Subnets", "VLSM", "Subnetting Numerical Problems", "Mixed Placement-Level Subnetting Questions"]],
     ],
@@ -197,8 +197,8 @@ export const SUBJECT_DATA = [
       ["Advanced Concurrency and Recovery", ["Strict and rigorous two-phase locking", "Lock conversion and multiple-granularity locking", "Deadlock handling with wait-die and wound-wait", "Shadow paging basics", "ARIES recovery overview"]],
       ["Advanced Database Design", ["Higher-level ER design and specialization", "Generalization and aggregation", "Surrogate keys and natural keys", "Schema refinement and decomposition practice"]],
       ["Database Administration and Modern Topics", ["Database backup types and restore basics", "Replication strategies", "Distributed transactions basics", "Two-phase commit (2PC)", "Eventual consistency and consistency models"]],
-      ["View Serializability – Advanced Practice", ["View Equivalence", "Initial Reads", "Read-from Relationships", "Final Write Conditions", "View Serializability vs Conflict Serializability", "Blind Writes", "View Serializability Examples", "Identifying View-Serializable Schedules", "Placement-Level Numerical Problems"]],
-      ["Query Cost Calculations", ["Query Processing Cost Fundamentals", "Disk I/O Cost", "Block Transfers and Seeks", "Sequential and Random Access", "Cost of Linear Search", "Cost of Binary Search", "Cost of Different Join Algorithms", "Nested Loop Join Cost", "Block Nested Loop Join Cost", "Sort-Merge Join Cost", "Hash Join Cost", "Query Cost Numerical Problems", "Comparing Query Execution Plans"]],
+      ["View Serializability – Advanced Practice", ["View Equivalence", "Initial Reads", "Read-from Relationships", "Final Write Conditions", "View Serializability vs Conflict Serializability", "Blind Writes", "View Serializability Examples", "Identifying View-Serializable Schedules", "Placement-Level Numerical Problems", "Precedence graph versus view-equivalence reasoning"]],
+      ["Query Cost Calculations", ["Query Processing Cost Fundamentals", "Disk I/O Cost", "Block Transfers and Seeks", "Sequential and Random Access", "Cost of Linear Search", "Cost of Binary Search", "Cost of Different Join Algorithms", "Nested Loop Join Cost", "Block Nested Loop Join Cost", "Sort-Merge Join Cost", "Hash Join Cost", "Query Cost Numerical Problems", "Comparing Query Execution Plans", "Selection operation cost", "Linear search versus index-based search cost"]],
     ],
   ],
 ];
@@ -232,6 +232,7 @@ const EXPLICIT_LEVELS = {
   "Infrastructure and Ad Hoc Modes": "Medium",
   "Wireless Security Basics": "Medium",
   "Wi-Fi Security and Authentication": "Advanced",
+  "CSMA/CA": "Medium",
   "VLAN Fundamentals": "Beginner",
   "Purpose and Benefits of VLANs": "Beginner",
   "Access Ports and Trunk Ports": "Medium",
@@ -259,6 +260,7 @@ const EXPLICIT_LEVELS = {
   "View Serializability vs Conflict Serializability": "Advanced",
   "Blind Writes": "Advanced",
   "Placement-Level Numerical Problems": "Advanced",
+  "Precedence graph versus view-equivalence reasoning": "Advanced",
   "Query Processing Cost Fundamentals": "Beginner",
   "Disk I/O Cost": "Beginner",
   "Block Transfers and Seeks": "Beginner",
@@ -272,6 +274,8 @@ const EXPLICIT_LEVELS = {
   "Hash Join Cost": "Advanced",
   "Query Cost Numerical Problems": "Advanced",
   "Comparing Query Execution Plans": "Advanced",
+  "Selection operation cost": "Medium",
+  "Linear search versus index-based search cost": "Medium",
   // SQL
   "Basic SELECT and Filtering Challenges (Suggested: 10–15 min)": "Beginner",
   "Aggregate Function Challenges (Suggested: 10–15 min)": "Beginner",
@@ -287,6 +291,9 @@ const EXPLICIT_LEVELS = {
   "Multi-Join and Complex Query Problems (Suggested: 25–40 min)": "Advanced",
   "Mixed Interview-Level SQL Questions (Suggested: 25–40 min)": "Advanced",
   "Timed SQL Assessment Practice (Suggested: 25–40 min)": "Advanced",
+  "CTE and window function combinations (Suggested: 25–40 min)": "Advanced",
+  "NULL handling challenges (Suggested: 15–25 min)": "Medium",
+  "Query optimization and result verification (Suggested: 25–40 min)": "Advanced",
 };
 
 export function getDifficulty(subject, subtopic) {
