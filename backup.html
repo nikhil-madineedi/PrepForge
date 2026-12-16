@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PrepForge — Export &amp; Import Progress</title>
+<!-- Google Analytics 4 - PrepForge -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZM9DDPD0F9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZM9DDPD0F9');
+</script>
 <style>
 :root{
   --bg:#f5f5f7;
@@ -484,6 +492,12 @@ function render(){
   `).join("");
 }
 
+function trackEvent(name, params){
+  if(typeof window.gtag === "function"){
+    window.gtag("event", name, params || {});
+  }
+}
+
 async function restoreFile(file){
   if(!file) return;
   try{
@@ -493,6 +507,10 @@ async function restoreFile(file){
     const clean = { done: s.done, rev: s.rev };
     localStorage.setItem(KEY, JSON.stringify(clean));
     render();
+    trackEvent("backup_import", {
+      backup_type: "import",
+      page_location: window.location.href
+    });
     toast("Backup restored across all subjects");
   }catch(err){
     alert("That file doesn't look like a valid PrepForge backup JSON.");
@@ -508,6 +526,10 @@ document.getElementById("exportBtn").onclick = () => {
   a.download = "prepforge-backup.json";
   a.click();
   URL.revokeObjectURL(url);
+  trackEvent("backup_export", {
+    backup_type: "export",
+    page_location: window.location.href
+  });
   toast("Backup downloaded");
 };
 
@@ -534,9 +556,19 @@ document.getElementById("resetBtn").onclick = () => {
   if(confirm("Reset all completed and revision marks across all subjects?")){
     localStorage.setItem(KEY, JSON.stringify({ done: {}, rev: {} }));
     render();
+    trackEvent("progress_reset", { tracker_name: "All Subjects" });
     toast("All progress reset");
   }
 };
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    trackEvent("nav_click", {
+      link_label: link.textContent.trim(),
+      link_location: "navbar"
+    });
+  });
+});
 
 let toastTimer;
 function toast(msg){

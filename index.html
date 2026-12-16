@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PrepForge — Build Skills. Track Progress. Get Placement Ready.</title>
+<!-- Google Analytics 4 - PrepForge -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZM9DDPD0F9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZM9DDPD0F9');
+</script>
 <style>
 :root{
   --bg:#ffffff;
@@ -1104,6 +1112,44 @@ mobileMenu.querySelectorAll("a").forEach(link => {
   link.addEventListener("click", () => {
     mobileMenu.classList.remove("open");
     menuBtn.setAttribute("aria-expanded", "false");
+  });
+});
+
+function trackEvent(name, params){
+  if(typeof window.gtag === "function"){
+    window.gtag("event", name, params || {});
+  }
+}
+
+document.querySelectorAll(".tracker-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const card = btn.closest(".card");
+    const heading = card ? card.querySelector("h4") : null;
+    const trackerName = heading ? heading.textContent.replace(/\s*\([^)]*\)\s*$/, "").trim() : "Unknown";
+    trackEvent("cta_click", {
+      cta_label: trackerName,
+      cta_location: "subjects_section"
+    });
+  });
+});
+
+document.querySelectorAll(".hero-actions a, .nav-cta, .warning-backup a").forEach(el => {
+  el.addEventListener("click", () => {
+    const loc = el.closest(".hero-actions") ? "hero" : (el.closest(".warning-backup") ? "warning_box" : (el.closest(".mobile-menu") ? "mobile_menu" : "navbar"));
+    trackEvent("cta_click", {
+      cta_label: el.textContent.trim(),
+      cta_location: loc
+    });
+  });
+});
+
+document.querySelectorAll(".nav-links .nav-link, .mobile-menu .nav-link, .footer-nav a").forEach(link => {
+  link.addEventListener("click", () => {
+    const loc = link.closest(".footer-nav") ? "footer" : (link.closest(".mobile-menu") ? "mobile_menu" : "navbar");
+    trackEvent("nav_click", {
+      link_label: link.textContent.trim(),
+      link_location: loc
+    });
   });
 });
 </script>

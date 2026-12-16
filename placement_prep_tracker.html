@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PrepForge — Subject Tracker</title>
+<!-- Google Analytics 4 - PrepForge -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZM9DDPD0F9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZM9DDPD0F9');
+</script>
 <style>
 :root{
   --bg:#f5f5f7;
@@ -845,9 +853,26 @@ function render(){
 
 function toggleTopic(topicEl){
   const tKey = topicEl.dataset.topic;
-  if(openTopics.has(tKey)) openTopics.delete(tKey);
-  else openTopics.add(tKey);
+  const isNowOpen = !openTopics.has(tKey);
+  if(isNowOpen) openTopics.add(tKey);
+  else openTopics.delete(tKey);
+  const topicName = tKey.split("::")[1] || tKey;
+  trackEvent("topic_toggle", {
+    tracker_name: trackerLabel(),
+    topic_name: topicName,
+    action: isNowOpen ? "expanded" : "collapsed"
+  });
   render();
+}
+
+function trackEvent(name, params){
+  if(typeof window.gtag === "function"){
+    window.gtag("event", name, params || {});
+  }
+}
+
+function trackerLabel(){
+  return activeSection === "all" ? "All Subjects" : activeSection;
 }
 
 document.addEventListener("change", e => {
@@ -855,6 +880,12 @@ document.addEventListener("change", e => {
     const k = e.target.dataset.done;
     if(e.target.checked) state.done[k] = true;
     else delete state.done[k];
+    const parts = k.split("::");
+    trackEvent("topic_progress", {
+      subject_name: parts[0] || trackerLabel(),
+      topic_name: parts[1] || "",
+      action: e.target.checked ? "completed" : "unchecked"
+    });
     save();
   }
 });
@@ -863,8 +894,15 @@ document.addEventListener("click", e => {
   const rev = e.target.closest("[data-rev]");
   if(rev){
     const k = rev.dataset.rev;
+    const isFlagged = !state.rev[k];
     if(state.rev[k]) delete state.rev[k];
     else state.rev[k] = true;
+    const parts = k.split("::");
+    trackEvent("topic_revision", {
+      subject_name: parts[0] || trackerLabel(),
+      topic_name: parts[1] || "",
+      action: isFlagged ? "flagged" : "unflagged"
+    });
     save();
     return;
   }
@@ -882,8 +920,31 @@ document.addEventListener("keydown", e => {
   }
 });
 
-document.getElementById("search").addEventListener("input", render);
-document.getElementById("filter").addEventListener("change", render);
+let searchTrackTimer;
+document.getElementById("search").addEventListener("input", () => {
+  render();
+  clearTimeout(searchTrackTimer);
+  const hasQuery = document.getElementById("search").value.trim().length > 0;
+  if(hasQuery){
+    searchTrackTimer = setTimeout(() => {
+      trackEvent("tracker_search", { tracker_name: trackerLabel() });
+    }, 600);
+  }
+});
+
+document.getElementById("filter").addEventListener("change", e => {
+  const map = {
+    all: "All",
+    pending: "Pending",
+    completed: "Completed",
+    revision: "Needs Revision"
+  };
+  trackEvent("tracker_filter", {
+    tracker_name: trackerLabel(),
+    filter_type: map[e.target.value] || e.target.value
+  });
+  render();
+});
 
 document.getElementById("expandBtn").onclick = () => {
   const renderedTopics = [...document.querySelectorAll(".topic")];
@@ -893,10 +954,27 @@ document.getElementById("expandBtn").onclick = () => {
     if(shouldOpen) openTopics.add(el.dataset.topic);
     else openTopics.delete(el.dataset.topic);
   });
+  trackEvent("tracker_expand_all", {
+    tracker_name: trackerLabel(),
+    action: shouldOpen ? "expand_all" : "collapse_all"
+  });
   render();
 };
 
+document.querySelectorAll(".nav-actions a, .footer-back").forEach(link => {
+  link.addEventListener("click", () => {
+    trackEvent("nav_click", {
+      link_label: link.textContent.trim(),
+      link_location: link.classList.contains("footer-back") ? "footer" : "navbar"
+    });
+  });
+});
+
 render();
+trackEvent("tracker_open", {
+  tracker_name: trackerLabel(),
+  page_location: window.location.href
+});
 </script>
 </body>
 </html>
