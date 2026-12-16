@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrepForge — Build Skills. Track Progress. Get Placement Ready.</title>
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem("prepforge_theme");
+    const theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.dataset.theme = theme;
+  } catch (e) {}
+})();
+</script>
+<style>
+:root{
+  --bg:#f5f5f7;
+  --surface:#ffffff;
+  --surface-2:#f9f9fb;
+  --surface-hover:#f2f2f7;
+  --ink:#1d1d1f;
+  --muted:#6e6e73;
+  --line:rgba(0,0,0,.08);
+  --line-strong:rgba(0,0,0,.14);
+  --blue:#0071e3;
+  --blue-hover:#0077ed;
+  --blue-soft:rgba(0,113,227,.10);
+  --green:#1a8f4c;
+  --green-soft:rgba(40,205,65,.14);
+  --amber:#b86800;
+  --amber-soft:rgba(255,159,10,.15);
+  --red:#d93025;
+  --red-soft:rgba(217,48,37,.10);
+  --shadow:0 4px 20px rgba(0,0,0,.04),0 1px 3px rgba(0,0,0,.03);
+  --radius:18px;
+  --radius-sm:12px;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#0b0b0e;
+  --surface:#1c1c1e;
+  --surface-2:#232326;
+  --surface-hover:#2c2c2e;
+  --ink:#f5f5f7;
+  --muted:#98989d;
+  --line:rgba(255,255,255,.09);
+  --line-strong:rgba(255,255,255,.16);
+  --blue:#0a84ff;
+  --blue-hover:#2994ff;
+  --blue-soft:rgba(10,132,255,.18);
+  --green:#30d158;
+  --green-soft:rgba(48,209,88,.16);
+  --amber:#ff9f0a;
+  --amber-soft:rgba(255,159,10,.18);
+  --red:#ff453a;
+  --red-soft:rgba(255,69,58,.16);
+  --shadow:0 8px 28px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  transition:background-color .22s ease,color .22s ease;
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.num{font-variant-numeric:tabular-nums}
+
+.shell{max-width:880px;margin:0 auto;padding:28px 18px 60px}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+.brand{display:flex;align-items:center;gap:14px}
+.app-icon{
+  width:46px;
+  height:46px;
+  border-radius:13px;
+  background:linear-gradient(145deg,#0a84ff,#5e5ce6);
+  display:grid;
+  place-items:center;
+  color:#fff;
+  flex-shrink:0;
+  box-shadow:0 6px 16px rgba(10,132,255,.28),inset 0 1px 1px rgba(255,255,255,.35);
+}
+.app-icon svg{width:24px;height:24px}
+.brand h1{
+  font-size:26px;
+  line-height:1.15;
+  font-weight:700;
+  letter-spacing:-.03em;
+  margin:0;
+}
+.sub{
+  margin:3px 0 0;
+  color:var(--muted);
+  font-size:14px;
+  letter-spacing:-.01em;
+}
+
+.header-controls{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.theme-switch{
+  display:inline-flex;
+  padding:3px;
+  background:var(--surface-hover);
+  border:1px solid var(--line);
+  border-radius:999px;
+}
+.theme-opt{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-size:12.5px;
+  font-weight:600;
+  padding:5px 11px;
+  border-radius:999px;
+  transition:background .18s ease,color .18s ease,box-shadow .18s ease;
+}
+.theme-opt svg{width:14px;height:14px}
+.theme-opt.active{
+  background:var(--surface);
+  color:var(--ink);
+  box-shadow:0 1px 4px rgba(0,0,0,.12);
+}
+
+.btn{
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  border-radius:999px;
+  padding:7px 14px;
+  font-size:13px;
+  font-weight:600;
+  transition:background .15s ease,border-color .15s ease,transform .12s ease;
+}
+.btn:hover{background:var(--surface-hover);border-color:var(--line-strong)}
+.btn:active{transform:scale(.98)}
+.btn.danger:hover{color:var(--red);background:var(--red-soft);border-color:transparent}
+
+.summary{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px 24px;
+  box-shadow:var(--shadow);
+  margin-bottom:18px;
+}
+.summary-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.summary-title{font-size:16px;font-weight:650;letter-spacing:-.015em}
+.summary-pct{
+  font-size:26px;
+  font-weight:700;
+  letter-spacing:-.03em;
+  color:var(--blue);
+}
+.progress-track{
+  height:8px;
+  background:var(--surface-hover);
+  border-radius:999px;
+  overflow:hidden;
+  margin-bottom:16px;
+}
+.progress-fill{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--blue),#5e5ce6);
+  border-radius:999px;
+  transition:width .28s cubic-bezier(.4,0,.2,1);
+}
+.summary-meta{display:flex;gap:8px;flex-wrap:wrap}
+.pill-stat{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 12px;
+  border-radius:999px;
+  background:var(--surface-hover);
+  color:var(--ink);
+  font-size:13px;
+  font-weight:600;
+}
+.pill-stat span{color:var(--muted);font-weight:500}
+.pill-stat.done{background:var(--green-soft);color:var(--green)}
+.pill-stat.done span{color:var(--green);opacity:.88}
+.pill-stat.rev{background:var(--amber-soft);color:var(--amber)}
+.pill-stat.rev span{color:var(--amber);opacity:.88}
+
+.tabs{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.tab{
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--muted);
+  border-radius:999px;
+  padding:7px 14px;
+  font-size:13px;
+  font-weight:600;
+  transition:all .15s ease;
+}
+.tab:hover{color:var(--ink);background:var(--surface-hover)}
+.tab.active{
+  background:var(--ink);
+  border-color:var(--ink);
+  color:var(--bg);
+}
+
+.toolbar{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.search{flex:1;min-width:210px;position:relative}
+.search svg{
+  position:absolute;
+  left:13px;
+  top:50%;
+  transform:translateY(-50%);
+  width:15px;
+  height:15px;
+  color:var(--muted);
+  pointer-events:none;
+}
+.search input{
+  width:100%;
+  padding:9px 14px 9px 36px;
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  background:var(--surface);
+  outline:none;
+  font-size:14px;
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+.search input:focus,select:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px var(--blue-soft);
+}
+select{
+  padding:9px 13px;
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  background:var(--surface);
+  font-size:14px;
+  outline:none;
+}
+
+.sections{display:flex;flex-direction:column;gap:14px}
+.section{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.section-head{
+  padding:16px 20px 14px;
+  border-bottom:1px solid var(--line);
+  background:var(--surface-2);
+}
+.section-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+.section h2{margin:0;font-size:16px;font-weight:650;letter-spacing:-.015em}
+.count{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+.bar{height:4px;background:var(--surface-hover);border-radius:999px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:999px;width:0;transition:width .25s ease}
+
+.topic{border-bottom:1px solid var(--line)}
+.topic:last-child{border-bottom:0}
+.topic-head{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:13px 20px;
+  cursor:pointer;
+  user-select:none;
+  transition:background .12s ease;
+}
+.topic-head:hover{background:var(--surface-hover)}
+.chev{
+  color:var(--muted);
+  display:grid;
+  place-items:center;
+  transition:transform .16s ease;
+}
+.topic.open .chev{transform:rotate(90deg);color:var(--ink)}
+.topic-title{font-weight:600;flex:1;font-size:14.5px;letter-spacing:-.01em}
+.topic-meta{
+  font-size:12px;
+  font-weight:600;
+  color:var(--muted);
+  background:var(--surface-hover);
+  padding:2px 9px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+.topic-meta.complete{background:var(--green-soft);color:var(--green)}
+
+.items{padding:4px 16px 14px 40px;display:none}
+.topic.open .items{display:block}
+.subtopic{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:4px 8px;
+  border-radius:10px;
+  transition:background .12s ease;
+}
+.subtopic:hover{background:var(--surface-hover)}
+.subtopic-label{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  flex:1;
+  cursor:pointer;
+  font-size:14px;
+  padding:4px 0;
+}
+.subtopic-label input[type="checkbox"]{
+  appearance:none;
+  -webkit-appearance:none;
+  width:18px;
+  height:18px;
+  border-radius:6px;
+  border:1.5px solid var(--line-strong);
+  background:var(--surface);
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  cursor:pointer;
+  margin:0;
+  transition:background .15s ease,border-color .15s ease,transform .1s ease;
+}
+.subtopic-label input[type="checkbox"]:hover{border-color:var(--blue)}
+.subtopic-label input[type="checkbox"]:checked{
+  background:var(--blue);
+  border-color:var(--blue);
+}
+.subtopic-label input[type="checkbox"]:checked::after{
+  content:"";
+  width:5px;
+  height:9px;
+  border:solid #fff;
+  border-width:0 2px 2px 0;
+  transform:rotate(45deg) translate(-1px,-1px);
+}
+.subtopic.done .subtopic-label span{
+  text-decoration:line-through;
+  color:var(--muted);
+}
+
+.rev{
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:600;
+  padding:4px 10px;
+  border-radius:999px;
+  white-space:nowrap;
+  transition:all .15s ease;
+}
+.rev:hover{background:var(--surface-2);color:var(--ink);border-color:var(--line)}
+.rev.active{
+  color:var(--amber);
+  background:var(--amber-soft);
+  border-color:transparent;
+}
+
+.empty{
+  text-align:center;
+  padding:40px 20px;
+  color:var(--muted);
+  background:var(--surface);
+  border:1px dashed var(--line-strong);
+  border-radius:var(--radius);
+}
+.footer-note{
+  margin-top:20px;
+  padding:14px 18px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  color:var(--muted);
+  font-size:13px;
+}
+.footer-note strong{color:var(--ink)}
+
+.toast{
+  position:fixed;
+  bottom:24px;
+  left:50%;
+  transform:translateX(-50%) translateY(6px);
+  background:var(--ink);
+  color:var(--bg);
+  padding:10px 18px;
+  border-radius:999px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease;
+  font-size:13px;
+  font-weight:600;
+  box-shadow:0 8px 24px rgba(0,0,0,.22);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:640px){
+  .shell{padding:20px 14px 44px}
+  .brand h1{font-size:22px}
+  .items{padding:4px 12px 12px 26px}
+  .topic-head{padding:12px 15px}
+  .section-head{padding:14px 15px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="brand">
+      <div class="app-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13 2L4.5 13.5h6.5L10 22l9.5-11.5h-6.5L13 2z"/>
+        </svg>
+      </div>
+      <div>
+        <h1>PrepForge</h1>
+        <p class="sub">Build Skills. Track Progress. Get Placement Ready.</p>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <div class="theme-switch" role="group" aria-label="Theme">
+        <button type="button" class="theme-opt" data-theme-set="light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          Light
+        </button>
+        <button type="button" class="theme-opt" data-theme-set="dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          Dark
+        </button>
+      </div>
+      <button class="btn" type="button" id="exportBtn">Export</button>
+      <button class="btn" type="button" id="importBtn">Import</button>
+      <button class="btn danger" type="button" id="resetBtn">Reset</button>
+      <input id="fileInput" type="file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <section class="summary" aria-label="Progress summary">
+    <div class="summary-top">
+      <div class="summary-title num" id="overallCount">0 of 0 subtopics completed</div>
+      <div class="summary-pct num" id="overallPct">0%</div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="overallBar"></div></div>
+    <div class="summary-meta">
+      <div class="pill-stat done num"><strong id="doneStat">0</strong> <span>Completed</span></div>
+      <div class="pill-stat num"><strong id="pendingStat">0</strong> <span>Remaining</span></div>
+      <div class="pill-stat rev num"><strong id="revisionStat">0</strong> <span>Needs revision</span></div>
+    </div>
+  </section>
+
+  <div class="tabs" id="sectionTabs" role="tablist" aria-label="Subject filter"></div>
+
+  <div class="toolbar">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search" type="search" placeholder="Search topics or subtopics...">
+    </div>
+    <select id="filter" aria-label="Filter by status">
+      <option value="all">All statuses</option>
+      <option value="pending">Remaining</option>
+      <option value="completed">Completed</option>
+      <option value="revision">Needs revision</option>
+    </select>
+    <button class="btn" type="button" id="expandBtn">Expand all</button>
+  </div>
+
+  <div class="sections" id="sections"></div>
+
+  <div class="footer-note">
+    Your progress saves automatically in this browser. Use <strong>Export</strong> to download a backup JSON file anytime.
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const data = [
+["Quantitative Aptitude",[
+["Number System",["Types of numbers","Divisibility rules","Remainders","Unit digit and cyclicity"]],
+["HCF and LCM",["Prime factorisation","HCF and LCM problems"]],
+["Simplification and Approximation",["BODMAS","Fractions and decimals","Surds and indices"]],
+["Percentages",["Percentage basics","Percentage increase and decrease","Successive percentage change"]],
+["Ratio and Proportion",["Basic ratios","Direct and inverse proportion","Partnership applications"]],
+["Averages",["Simple average","Weighted average","Replacement problems"]],
+["Profit, Loss and Discount",["Cost price and selling price","Profit and loss percentage","Marked price and successive discounts"]],
+["Simple and Compound Interest",["Simple interest","Compound interest","Difference between SI and CI"]],
+["Time and Work",["Work efficiency","Combined work","Pipes and cisterns"]],
+["Time, Speed and Distance",["Basic speed-distance-time","Relative speed","Trains","Boats and streams"]],
+["Problems on Ages",["Present age","Past and future age"]],
+["Mixtures and Alligation",["Mixture replacement","Alligation rule"]],
+["Permutations and Combinations",["Fundamental counting principle","Permutations","Combinations"]],
+["Probability",["Basic probability","Independent events","Conditional probability basics"]],
+["Progressions",["Arithmetic progression","Geometric progression"]],
+["Algebra",["Linear equations","Quadratic equations","Algebraic identities"]],
+["Data Sufficiency",["Quantitative data sufficiency questions"]],
+["Statistics",["Mean, median and mode","Range and basic interpretation"]],
+["Geometry and Mensuration",["Lines and angles","Triangles and circles","2D areas","3D surface area and volume"]],
+["Set Theory",["Sets and operations","Venn diagram problems"]],
+["Logarithms",["Laws of logarithms","Basic logarithmic equations"]]
+]],
+["Logical Reasoning",[
+["Series",["Number series","Alphabet series","Mixed series"]],
+["Coding and Decoding",["Letter coding","Number coding","Pattern-based coding"]],
+["Analogy and Classification",["Word and number analogy","Odd one out"]],
+["Blood Relations",["Family tree","Coded relations"]],
+["Direction Sense",["Direction and distance","Turning-based problems"]],
+["Ranking and Ordering",["Position from left/right","Comparison and ordering"]],
+["Seating Arrangements",["Linear arrangement","Circular arrangement","Multiple-row arrangement"]],
+["Puzzles",["Floor and building puzzles","Scheduling puzzles","Grouping and distribution"]],
+["Syllogisms",["Basic statements and conclusions","Venn diagram method"]],
+["Inequalities",["Direct inequalities","Coded inequalities"]],
+["Clocks and Calendars",["Clock angles","Day and date problems","Leap years"]],
+["Critical and Analytical Reasoning",["Statement and assumption","Statement and conclusion","Statement and argument","Cause and effect","Course of action"]],
+["Input and Output",["Machine input-output patterns"]],
+["Logical Sequence",["Ordering events and steps"]],
+["Non-Verbal Reasoning",["Figure series","Mirror and water images","Paper folding and cutting","Embedded figures"]],
+["Venn Diagrams",["Two-set and three-set problems"]],
+["Reasoning Data Sufficiency",["Logical data sufficiency questions"]]
+]],
+["Verbal Ability",[
+["Grammar Fundamentals",["Parts of speech","Tenses","Subject-verb agreement","Articles","Prepositions","Pronouns and determiners","Conjunctions"]],
+["Sentence Structure",["Active and passive voice","Direct and indirect speech","Modifiers","Parallelism"]],
+["Grammar Practice",["Error spotting","Sentence correction","Fill in the blanks","Sentence completion"]],
+["Vocabulary",["Synonyms and antonyms","Word meanings","Idioms and phrases","One-word substitutions","Confusing words"]],
+["Reading Comprehension",["Passage reading","Main idea and tone","Inference-based questions"]],
+["Sentence Arrangement",["Para jumbles","Para completion","Sentence rearrangement"]],
+["Critical Reasoning",["Strengthen and weaken arguments","Assumptions and inferences"]],
+["Usage and Expression",["Contextual word usage","Choosing the best expression"]]
+]],
+["Data Interpretation",[
+["Tables",["Single table questions","Comparative tables"]],
+["Bar Graphs",["Single and double bar graphs"]],
+["Line Graphs",["Single and multiple line graphs"]],
+["Pie Charts",["Basic pie charts","Combined chart questions"]],
+["Caselets",["Paragraph-based data sets"]],
+["Mixed Graphs",["Table plus graph","Multiple chart sets"]],
+["Data Analysis",["Percentage and ratio comparison","Trend analysis"]],
+["Data Sufficiency",["DI data sufficiency"]],
+["Logical DI",["Arrangement and condition-based data sets"]]
+]],
+["Additional Placement Skills",[
+["Computer Fundamentals",["Computer basics","Operating system basics","Networking basics","DBMS and SQL basics","Programming fundamentals"]],
+["Communication Skills",["Listening and speaking","Professional communication"]],
+["Written Communication",["Email writing","Business writing basics"]],
+["Analytical Thinking",["Problem-solving approach","Pattern recognition"]],
+["Psychometric and Situational Tests",["Situational judgement","Workplace behaviour questions"]],
+["Timed Assessment Skills",["Time management","Accuracy under time pressure","Question selection strategy"]],
+["Company-Specific Preparation",["Understand company test pattern","Practice previous-style questions"]],
+["Placement Mock Tests",["Sectional mocks","Full-length mocks","Mock analysis and error log"]],
+["Interview and Group Discussion Basics",["Self introduction","Group discussion basics","HR interview questions"]]
+]]
+];
+
+const KEY = "placement_prep_tracker_v1";
+const THEME_KEY = "prepforge_theme";
+let state = load();
+let activeSection = "all";
+const openTopics = new Set();
+
+function applyTheme(theme, persist = false){
+  document.documentElement.dataset.theme = theme;
+  if(persist) localStorage.setItem(THEME_KEY, theme);
+  document.querySelectorAll("[data-theme-set]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.themeSet === theme);
+  });
+}
+
+function initTheme(){
+  const current = document.documentElement.dataset.theme || "light";
+  applyTheme(current, false);
+}
+
+function load(){
+  try{
+    const parsed = JSON.parse(localStorage.getItem(KEY));
+    if(parsed && typeof parsed === "object"){
+      return { done: parsed.done || {}, rev: parsed.rev || {} };
+    }
+  }catch(e){}
+  return { done: {}, rev: {} };
+}
+
+function save(){
+  localStorage.setItem(KEY, JSON.stringify(state));
+  render();
+}
+
+function itemId(s, t, i){ return s + "::" + t + "::" + i; }
+function topicKey(s, t){ return s + "::" + t; }
+
+function allItems(){
+  const list = [];
+  data.forEach(([s, ts]) => ts.forEach(([t, subs]) => subs.forEach((sub, i) => list.push({ id: itemId(s, t, i) }))));
+  return list;
+}
+
+function stats(){
+  const list = allItems();
+  const done = list.filter(x => state.done[x.id]).length;
+  const rev = list.filter(x => state.rev[x.id]).length;
+  const total = list.length;
+  return {
+    total,
+    done,
+    rev,
+    pending: total - done,
+    pct: total ? Math.round((done / total) * 100) : 0
+  };
+}
+
+function esc(x){
+  return x.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function renderTabs(){
+  const tabsEl = document.getElementById("sectionTabs");
+  const names = [["all", "All subjects"], ...data.map(([s]) => [s, s])];
+  tabsEl.innerHTML = names.map(([val, label]) =>
+    `<button type="button" class="tab ${activeSection === val ? "active" : ""}" data-tab="${esc(val)}">${esc(label)}</button>`
+  ).join("");
+}
+
+function render(){
+  const st = stats();
+  document.getElementById("overallCount").textContent = `${st.done} of ${st.total} subtopics completed`;
+  document.getElementById("overallPct").textContent = `${st.pct}%`;
+  document.getElementById("overallBar").style.width = `${st.pct}%`;
+  document.getElementById("doneStat").textContent = st.done;
+  document.getElementById("pendingStat").textContent = st.pending;
+  document.getElementById("revisionStat").textContent = st.rev;
+
+  renderTabs();
+
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  const f = document.getElementById("filter").value;
+  const root = document.getElementById("sections");
+  root.innerHTML = "";
+
+  let visibleTopics = 0;
+  let allVisibleOpen = true;
+
+  data.forEach(([s, topics]) => {
+    if(activeSection !== "all" && activeSection !== s) return;
+
+    const topicHtml = [];
+    let secTotal = 0;
+    let secDone = 0;
+
+    topics.forEach(([t, subs]) => {
+      secTotal += subs.length;
+      let doneCount = 0;
+      const matches = [];
+
+      subs.forEach((sub, i) => {
+        const key = itemId(s, t, i);
+        const isDone = Boolean(state.done[key]);
+        const isRev = Boolean(state.rev[key]);
+        if(isDone){ secDone++; doneCount++; }
+
+        const matchesQuery = !q || (s + " " + t + " " + sub).toLowerCase().includes(q);
+        const matchesStatus =
+          f === "all" ||
+          (f === "pending" && !isDone) ||
+          (f === "completed" && isDone) ||
+          (f === "revision" && isRev);
+
+        if(matchesQuery && matchesStatus){
+          matches.push({ sub, key, isDone, isRev });
+        }
+      });
+
+      if(!matches.length) return;
+      visibleTopics++;
+
+      const tKey = topicKey(s, t);
+      const isOpen = q.length > 0 || openTopics.has(tKey);
+      if(!isOpen) allVisibleOpen = false;
+
+      const itemsHtml = matches.map(x => `
+        <div class="subtopic ${x.isDone ? "done" : ""}">
+          <label class="subtopic-label">
+            <input type="checkbox" data-done="${esc(x.key)}" ${x.isDone ? "checked" : ""}>
+            <span>${esc(x.sub)}</span>
+          </label>
+          <button type="button" class="rev ${x.isRev ? "active" : ""}" data-rev="${esc(x.key)}" title="Flag for revision">
+            ${x.isRev ? "Needs revision" : "Revise"}
+          </button>
+        </div>
+      `).join("");
+
+      topicHtml.push(`
+        <div class="topic ${isOpen ? "open" : ""}" data-topic="${esc(tKey)}">
+          <div class="topic-head" role="button" tabindex="0" aria-expanded="${isOpen}">
+            <span class="chev" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </span>
+            <span class="topic-title">${esc(t)}</span>
+            <span class="topic-meta num ${doneCount === subs.length ? "complete" : ""}">${doneCount}/${subs.length}</span>
+          </div>
+          <div class="items">${itemsHtml}</div>
+        </div>
+      `);
+    });
+
+    if(topicHtml.length){
+      const card = document.createElement("section");
+      card.className = "section";
+      const pct = secTotal ? (secDone / secTotal) * 100 : 0;
+      card.innerHTML = `
+        <div class="section-head">
+          <div class="section-top">
+            <h2>${esc(s)}</h2>
+            <span class="count num">${secDone}/${secTotal} completed</span>
+          </div>
+          <div class="bar"><i style="width:${pct}%"></i></div>
+        </div>
+        ${topicHtml.join("")}
+      `;
+      root.appendChild(card);
+    }
+  });
+
+  if(!visibleTopics){
+    root.innerHTML = '<div class="empty">No matching topics found. Try clearing your search or changing the filter.</div>';
+    allVisibleOpen = false;
+  }
+
+  document.getElementById("expandBtn").textContent = (visibleTopics > 0 && allVisibleOpen) ? "Collapse all" : "Expand all";
+}
+
+function toggleTopic(topicEl){
+  const tKey = topicEl.dataset.topic;
+  if(openTopics.has(tKey)) openTopics.delete(tKey);
+  else openTopics.add(tKey);
+  render();
+}
+
+document.addEventListener("change", e => {
+  if(e.target.matches("[data-done]")){
+    const k = e.target.dataset.done;
+    if(e.target.checked) state.done[k] = true;
+    else delete state.done[k];
+    save();
+  }
+});
+
+document.addEventListener("click", e => {
+  const themeBtn = e.target.closest("[data-theme-set]");
+  if(themeBtn){
+    applyTheme(themeBtn.dataset.themeSet, true);
+    return;
+  }
+
+  const tab = e.target.closest("[data-tab]");
+  if(tab){
+    activeSection = tab.dataset.tab;
+    render();
+    return;
+  }
+
+  const rev = e.target.closest("[data-rev]");
+  if(rev){
+    const k = rev.dataset.rev;
+    if(state.rev[k]) delete state.rev[k];
+    else state.rev[k] = true;
+    save();
+    return;
+  }
+
+  const head = e.target.closest(".topic-head");
+  if(head){
+    toggleTopic(head.parentElement);
+  }
+});
+
+document.addEventListener("keydown", e => {
+  if((e.key === "Enter" || e.key === " ") && e.target.classList.contains("topic-head")){
+    e.preventDefault();
+    toggleTopic(e.target.parentElement);
+  }
+});
+
+document.getElementById("search").addEventListener("input", render);
+document.getElementById("filter").addEventListener("change", render);
+
+document.getElementById("expandBtn").onclick = () => {
+  const renderedTopics = [...document.querySelectorAll(".topic")];
+  if(!renderedTopics.length) return;
+  const shouldOpen = renderedTopics.some(el => !el.classList.contains("open"));
+  renderedTopics.forEach(el => {
+    if(shouldOpen) openTopics.add(el.dataset.topic);
+    else openTopics.delete(el.dataset.topic);
+  });
+  render();
+};
+
+document.getElementById("exportBtn").onclick = () => {
+  const blob = new Blob([JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), state }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  const url = URL.createObjectURL(blob);
+  a.href = url;
+  a.download = "prepforge-backup.json";
+  a.click();
+  URL.revokeObjectURL(url);
+  toast("Backup downloaded");
+};
+
+document.getElementById("importBtn").onclick = () => document.getElementById("fileInput").click();
+
+document.getElementById("fileInput").onchange = async e => {
+  const file = e.target.files[0];
+  if(!file) return;
+  try{
+    const obj = JSON.parse(await file.text());
+    const s = obj.state || obj;
+    if(!s || typeof s.done !== "object" || typeof s.rev !== "object") throw new Error();
+    state = { done: s.done, rev: s.rev };
+    localStorage.setItem(KEY, JSON.stringify(state));
+    render();
+    toast("Backup restored");
+  }catch(err){
+    alert("That file doesn't look like a valid PrepForge backup.");
+  }
+  e.target.value = "";
+};
+
+document.getElementById("resetBtn").onclick = () => {
+  if(confirm("Reset all completed and revision marks?")){
+    state = { done: {}, rev: {} };
+    save();
+    toast("Progress reset");
+  }
+};
+
+let toastTimer;
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+initTheme();
+render();
+</script>
+</body>
+</html>
