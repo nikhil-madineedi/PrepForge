@@ -403,10 +403,7 @@ select{
     <div class="nav-actions">
       <a class="nav-link" href="index.html">← Home</a>
       <a class="nav-link" href="index.html#subjects">Subjects</a>
-      <button class="btn" type="button" id="exportBtn">Export</button>
-      <button class="btn" type="button" id="importBtn">Import</button>
-      <button class="btn danger" type="button" id="resetBtn">Reset</button>
-      <input id="fileInput" type="file" accept=".json,application/json" hidden>
+      <a class="nav-link" href="backup.html">Export / Import</a>
     </div>
   </header>
 </div>
@@ -435,12 +432,10 @@ select{
   <div class="sections" id="sections"></div>
 
   <div class="footer-note">
-    <span>Your progress is saved only in this browser. Use <strong>Export</strong> regularly to back up your JSON file.</span>
-    <a class="footer-back" href="index.html#subjects">← All Subjects</a>
+    <span>Your progress is saved only in this browser. Back up or restore all subjects anytime.</span>
+    <a class="footer-back" href="backup.html">Export / Import Backup →</a>
   </div>
 </main>
-
-<div class="toast" id="toast"></div>
 
 <script>
 const data = [
@@ -807,53 +802,6 @@ document.getElementById("expandBtn").onclick = () => {
   });
   render();
 };
-
-document.getElementById("exportBtn").onclick = () => {
-  const blob = new Blob([JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), state }, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  const url = URL.createObjectURL(blob);
-  a.href = url;
-  a.download = "prepforge-backup.json";
-  a.click();
-  URL.revokeObjectURL(url);
-  toast("Backup downloaded");
-};
-
-document.getElementById("importBtn").onclick = () => document.getElementById("fileInput").click();
-
-document.getElementById("fileInput").onchange = async e => {
-  const file = e.target.files[0];
-  if(!file) return;
-  try{
-    const obj = JSON.parse(await file.text());
-    const s = obj.state || obj;
-    if(!s || typeof s.done !== "object" || typeof s.rev !== "object") throw new Error();
-    state = { done: s.done, rev: s.rev };
-    localStorage.setItem(KEY, JSON.stringify(state));
-    render();
-    toast("Backup restored");
-  }catch(err){
-    alert("That file doesn't look like a valid PrepForge backup.");
-  }
-  e.target.value = "";
-};
-
-document.getElementById("resetBtn").onclick = () => {
-  if(confirm("Reset all completed and revision marks?")){
-    state = { done: {}, rev: {} };
-    save();
-    toast("Progress reset");
-  }
-};
-
-let toastTimer;
-function toast(msg){
-  const el = document.getElementById("toast");
-  el.textContent = msg;
-  el.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
-}
 
 render();
 </script>
