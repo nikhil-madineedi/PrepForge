@@ -28,10 +28,12 @@
   --blue-soft:rgba(0,113,227,.10);
   --green:#1a8f4c;
   --green-soft:rgba(40,205,65,.14);
+  --yellow:#9a6700;
+  --yellow-soft:rgba(245,196,0,.22);
   --amber:#b86800;
   --amber-soft:rgba(255,159,10,.15);
   --red:#d93025;
-  --red-soft:rgba(217,48,37,.10);
+  --red-soft:rgba(217,48,37,.11);
   --shadow:0 4px 20px rgba(0,0,0,.04),0 1px 3px rgba(0,0,0,.03);
   --radius:18px;
   --radius-sm:12px;
@@ -51,10 +53,12 @@
   --blue-soft:rgba(10,132,255,.18);
   --green:#30d158;
   --green-soft:rgba(48,209,88,.16);
+  --yellow:#ffd60a;
+  --yellow-soft:rgba(255,214,10,.16);
   --amber:#ff9f0a;
   --amber-soft:rgba(255,159,10,.18);
   --red:#ff453a;
-  --red-soft:rgba(255,69,58,.16);
+  --red-soft:rgba(255,69,58,.18);
   --shadow:0 8px 28px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05);
   color-scheme:dark;
 }
@@ -345,6 +349,7 @@ select{
   align-items:center;
   gap:11px;
   flex:1;
+  min-width:0;
   cursor:pointer;
   font-size:14px;
   padding:4px 0;
@@ -381,6 +386,18 @@ select{
   text-decoration:line-through;
   color:var(--muted);
 }
+
+.level{
+  font-size:11px;
+  font-weight:600;
+  padding:3px 9px;
+  border-radius:999px;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.level.beginner{background:var(--green-soft);color:var(--green)}
+.level.medium{background:var(--yellow-soft);color:var(--yellow)}
+.level.advanced{background:var(--red-soft);color:var(--red)}
 
 .rev{
   border:1px solid transparent;
@@ -734,6 +751,23 @@ function esc(x){
   return x.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
+function difficulty(subject, x){
+  const s = x.toLowerCase();
+  const csSubjects = new Set(["Operating Systems", "SQL", "Computer Networks", "DBMS"]);
+  if(csSubjects.has(subject)){
+    const adv = ['serializability','5nf','join depend','mvcc','aries','2pc','congestion','selective repeat','go-back-n','sliding window','copy-on-write','buddy system','virtualization','recursive','correlated','gaps-and-islands','execution plan','explain analyze','window','top-n','multiple-granularity','wound-wait','wait-die','b+ tree','numerical','calculations','decomposition','transaction schedule','higher-level','eventual consistency'];
+    const med = ['paging','segmentation','deadlock','semaphore','synchronization','scheduling','subquer','normalization','functional depend','index','hash','routing','subnet','tcp','udp','arp','nat','tls','trigger','procedure','cursor','cte','join','aggregate','date arithmetic','memory allocation','fragmentation','recovery','replication','virtual memory','system call','socket','message queue','raid','multicore','thread','lock','isolation','backup','query optimization','linux commands'];
+    if(adv.some(k => s.includes(k))) return "Advanced";
+    if(med.some(k => s.includes(k))) return "Medium";
+    return "Beginner";
+  }
+  const genAdv = ['remainders','cyclicity','surds','successive','replacement','si and ci','pipes and cisterns','boats and streams','alligation','permutations','combinations','conditional probability','3d surface','multiple-row','scheduling puzzle','grouping and distribution','coded inequalities','machine input-output','paper folding','embedded figures','three-set','inference-based','para jumbles','para completion','strengthen and weaken','assumptions and inferences','caselets','multiple chart','logical di','condition-based','full-length mocks','mock analysis'];
+  const genMed = ['hcf and lcm problems','increase and decrease','proportion','partnership','weighted average','profit and loss','compound interest','combined work','relative speed','trains','independent events','geometric progression','quadratic','data sufficiency','triangles and circles','2d areas','venn diagram','logarithmic equations','mixed series','pattern-based','coded relations','turning-based','comparison and ordering','circular arrangement','floor and building','clock angles','day and date','assumption','conclusion','argument','cause and effect','course of action','figure series','mirror and water','active and passive','direct and indirect','modifiers','parallelism','error spotting','sentence correction','idioms','confusing words','main idea','rearrangement','contextual','best expression','comparative tables','double bar','multiple line','combined chart','table plus graph','ratio comparison','trend analysis','situational judgement','accuracy under time','question selection','previous-style','sectional mocks','group discussion','hr interview'];
+  if(genAdv.some(k => s.includes(k))) return "Advanced";
+  if(genMed.some(k => s.includes(k))) return "Medium";
+  return "Beginner";
+}
+
 function renderTabs(){
   const tabsEl = document.getElementById("sectionTabs");
   const names = [["all", "All subjects"], ...data.map(([s]) => [s, s])];
@@ -798,17 +832,21 @@ function render(){
       const isOpen = q.length > 0 || openTopics.has(tKey);
       if(!isOpen) allVisibleOpen = false;
 
-      const itemsHtml = matches.map(x => `
+      const itemsHtml = matches.map(x => {
+        const lvl = difficulty(s, x.sub);
+        return `
         <div class="subtopic ${x.isDone ? "done" : ""}">
           <label class="subtopic-label">
             <input type="checkbox" data-done="${esc(x.key)}" ${x.isDone ? "checked" : ""}>
             <span>${esc(x.sub)}</span>
           </label>
+          <span class="level ${lvl.toLowerCase()}">${lvl}</span>
           <button type="button" class="rev ${x.isRev ? "active" : ""}" data-rev="${esc(x.key)}" title="Flag for revision">
             ${x.isRev ? "Needs revision" : "Revise"}
           </button>
         </div>
-      `).join("");
+      `;
+      }).join("");
 
       topicHtml.push(`
         <div class="topic ${isOpen ? "open" : ""}" data-topic="${esc(tKey)}">
