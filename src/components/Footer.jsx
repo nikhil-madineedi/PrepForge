@@ -20,14 +20,6 @@ export default function Footer() {
             <button type="button" onClick={scrollHome}>
               Home
             </button>
-            <a
-              href="https://github.com/nikhil-madineedi/PrepForge"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackEvent("nav_click", { link_label: "GitHub", link_location: "footer" })}
-            >
-              GitHub
-            </a>
           </nav>
         </div>
       </div>
